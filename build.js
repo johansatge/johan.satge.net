@@ -27,6 +27,7 @@ async function build() {
     await writeFonts()
     await writeRobots()
     await writeHeaders()
+    await write404()
     console.log(`Built (${Date.now() - startMs}ms)`)
   } catch (error) {
     console.log(`Build error: ${error.message} (${error.stack})`)
@@ -88,4 +89,8 @@ async function writeRobots() {
 
 async function writeHeaders() {
   await fsp.copyFile(path.join(srcPath, '_headers'), path.join(distPath, '_headers'))
+}
+
+async function write404() {
+  await fsp.copyFile(path.join(srcPath, '404.html'), path.join(distPath, '404.html'))
 }
